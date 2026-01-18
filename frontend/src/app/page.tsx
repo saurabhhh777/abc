@@ -1,180 +1,63 @@
 'use client';
 
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaFileAlt, FaComments, FaGraduationCap } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt, FaComments, FaGraduationCap, FaCode } from 'react-icons/fa';
 import { CodeBracketIcon, RocketLaunchIcon } from '@heroicons/react/24/outline';
 import clsx from 'clsx';
-import GitHubCalendarWrapper from './components/GitHubCalendar';
 import { track } from '@vercel/analytics';
 import Masonry from 'react-masonry-css';
 
 export default function Home() {
   const projects = [
     {
-      name: "react-leetcode-calendar",
-      repo: "https://github.com/saurabhhh777/react-leetcode-calendar",
-      site: "https://www.npmjs.com/package/react-leetcode-calendar",
-      docs: "https://react-leetcode-calendar-docs.vercel.app/?path=/docs/react-leetcode-calendar-leetcodecalendar--docs",
-      description: "A customizable React component that visualizes LeetCode submissions in a GitHub-style contribution calendar. Achieved 600+ downloads in the first week of launch, demonstrating strong developer adoption.",
-      techStack: ["React.js", "Storybook", "NPM"],
-      type: "Library",
-      featured: true,
-      category: "Open Source"
-    },
-    {
-      name: "VoidMail.fun",
-      repo: "https://github.com/saurabhhh777/Voidmail.fun.git",
-      site: "https://voidmail.fun/",
-      description: "A free temporary email service that protects privacy by generating disposable inboxes for instant use, signups, and spam protection.",
-      techStack: ["React.js", "Node.js", "Zustand", "AWS EC2", "NGINX", "Certbot"],
-      type: "Web 3",
-      featured: true,
-      category: "Blockchain"
-    },
-    {
-      name: "ThePrimeTime",
-      repo: "https://github.com/saurabhhh777/ThePrimeTime.git",
-      site: "https://theprimetime.vercel.app",
-      description: "A VS Code screen time analyzer to track your coding habits and productivity patterns.",
-      techStack: ["React", "Node.js", "MongoDB", "Express"],
+      name: "Intellichat",
+      repo: "https://github.com/ravigangwar8010/intellichat",
+      site: "https://intellichat-nine.vercel.app/",
+      description: "Built intelligent chatbot application using Google's Gemini AI API for natural language conversations and assistance. Developed modern React.js frontend with real-time chat interface and message history management. Implemented secure backend with Node.js and Express.js, integrating Gemini AI for intelligent responses. Designed MongoDB database schema for user conversations and chat session persistence. Added user authentication and chat history features for personalized experience.",
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini AI API"],
       type: "Web 2",
       featured: true,
-      category: "Productivity"
+      category: "AI/ML",
+      duration: "Jul 2024 - Aug 2024"
     },
     {
-      name: "FaceDetection",
-      repo: "https://github.com/saurabhhh777/FaceDetection.git",
-      site: "https://appface-detect.vercel.app/",
-      description: "A face detection app leveraging AI-powered models for real-time recognition.",
-      techStack: ["TensorFlow.js", "React"],
+      name: "ShopHub",
+      repo: "https://github.com/ravigangwar8010/ShopHub",
+      site: "https://ecommerce-with-mern-frontend.onrender.com/",
+      description: "Developed full-stack e-commerce platform with product catalog, shopping cart, and order management. Implemented secure user authentication, product search, and inventory management system. Built responsive React.js frontend with product filtering, user reviews, and wishlist functionality. Created RESTful API backend with Express.js for product management and order processing. Integrated payment gateway and implemented secure checkout process with order confirmation.",
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "RESTful API"],
       type: "Web 2",
-      featured: false,
-      category: "AI/ML"
+      featured: true,
+      category: "Business",
+      duration: "Mar 2024 - Apr 2024"
     },
     {
-      name: "CryptoLift",
-      repo: "https://github.com/saurabhhh777/CryptoLift.git",
-      site: "https://token-launch-pad.vercel.app/",
-      description: "A platform to launch and manage new crypto tokens with smart contracts.",
-      techStack: ["Solana", "React"],
-      type: "Web 3",
-      featured: false,
-      category: "Blockchain"
-    },
-    {
-      name: "OrbitMail",
-      repo: "https://github.com/saurabhhh777/OrbitMail",
-      site: "https://orbitmail.fun/",
-      description: "A platform to create and manage professional email addresses on custom domains without relying on Gmail or third-party providers.",
-      techStack: ["Next.js", "Node.js", "MongoDB"],
-      type: "Web 2",
-      featured: false,
-      category: "Email Infrastructure"
-    },
-    {
-      name: "ChatApp",
-      repo: "https://github.com/saurabhhh777/ChatApp.git",
+      name: "Automax",
+      repo: "https://github.com/priyanjal1234/AutoMax",
       site: "#",
-      description: "A real-time chat application with end-to-end encryption and modern UI.",
-      techStack: ["MongoDB", "Express.js", "React.js", "Node.js"],
+      description: "Contributing as frontend developer in a group project building workflow automation platform inspired by n8n. Building React.js frontend with visual workflow designer and drag-and-drop interface for creating automation workflows. Implementing workflow builder UI with node configuration panels and real-time execution monitoring dashboard. Developing responsive user interface components for workflow visualization and node management. Collaborating with team members on backend API integration and ensuring seamless frontend-backend communication.",
+      techStack: ["React.js", "Node.js", "API Integration", "Workflow Automation"],
       type: "Web 2",
-      featured: false,
-      category: "Communication"
-    },
-    {
-      name: "WalletX",
-      repo: "https://github.com/saurabhhh777/WalletX",
-      site: "https://walletx-wine.vercel.app",
-      description: "A modern, secure multi-chain crypto wallet supporting Ethereum and Solana, built with React, TypeScript, Node.js, and MongoDB.",
-      techStack: [
-        "React 18", "TypeScript", "TailwindCSS", "Node.js", "Express.js",
-        "MongoDB", "Mongoose", "Passport.js", "JWT", "Ethers.js", "@solana/web3.js"
-      ],
-      type: "Web 3",
-      featured: false,
-      category: "Wallet"
-    },
-    {
-      name: "SwapX",
-      repo: "https://github.com/saurabhhh777/SwapX",
-      site: "https://swap-x-chi.vercel.app/",
-      description: "A decentralized swapping platform for Ethereum and Solana tokens, powered by smart contracts and real-time exchange rates for fast, secure, low-fee transactions.",
-      techStack: ["Solidity", "React", "Ethers.js", "@solana/web3.js"],
-      type: "Web 3",
-      featured: false,
-      category: "DeFi"
-    },
-    {
-      name: "Image Converter",
-      repo: "https://github.com/saurabhhh777/ImgConverter.git",
-      site: "https://imgconvert7.vercel.app",
-      description: "A tool to convert images between different formats effortlessly with batch processing.",
-      techStack: ["Express", "React", "Node", "TypeScript"],
-      type: "Web 2",
-      featured: false,
-      category: "Utility"
-    },
-    {
-      name: "Solana Devnet Faucet",
-      repo: "https://github.com/saurabhhh777/SolanaDevnetFaucet.git",
-      site: "https://solana-devnet-faucet-five.vercel.app/",
-      description: "A faucet to distribute Solana Devnet tokens for development and testing.",
-      techStack: ["Solana", "React"],
-      type: "Web 3",
-      featured: false,
-      category: "Blockchain"
-    },
-    {
-      name: "SecondBrainApp",
-      repo: "https://github.com/saurabhhh777/BrainlyApp.git",
-      site: "https://primebrainapp.vercel.app/",
-      description: "A digital second brain to store and organize your thoughts and ideas.",
-      techStack: ["MongoDb", "Express.js", "React.js", "Node.js"],
-      type: "Web 2",
-      featured: false,
-      category: "Productivity"
-    },
-    {
-      name: "JobPortalBackend",
-      repo: "https://github.com/saurabhhh777/JobPortalBackend.git",
-      site: "#",
-      description: "Backend services for a job portal, supporting authentication and job listings.",
-      techStack: ["Node.js", "Express.js", "MongoDB"],
-      type: "Web 2",
-      featured: false,
-      category: "Backend"
-    },
-    {
-      name: "URL Shortener",
-      repo: "https://github.com/saurabhhh777/URLShortner.git",
-      site: "https://l2s-xovy.onrender.com/",
-      description: "A simple URL shortener service built with MERN stack and analytics.",
-      techStack: ["MongoDb", "Express.js", "React.js", "Node.js"],
-      type: "Web 2",
-      featured: false,
-      category: "Utility"
-    },
-    {
-      name: "EasyStayBackend",
-      repo: "https://github.com/saurabhhh777/Easy-Stay-edit.git",
-      site: "#",
-      description: "A rental property management platform with booking and payment integration.",
-      techStack: ["Express.js", "MongoDB", "Node.js"],
-      type: "Web 2",
-      featured: false,
-      category: "Business"
+      featured: true,
+      category: "Productivity",
+      duration: "Jan 2026 - Present"
     }
   ];
 
   const skills = [
     // Programming Languages
-    "TypeScript", "JavaScript", "Java", "Solidity",
-    // Frameworks/Libraries
-    "Next.js", "React.js", "Express.js", "Node.js", "WebSockets", "Prisma", "Web3.js", "Ethers.js",
-    // Databases
-    "MongoDB", "PostgreSQL", "Redis",
+    "JavaScript", "HTML", "CSS",
+    // Frontend Frameworks
+    "React.js", "Next.js", "Redux", "Context API", "Hooks",
+    // UI Libraries
+    "Material-UI", "Tailwind CSS", "Styled Components", "CSS Modules",
+    // State Management
+    "Redux Toolkit", "Zustand", "React Query", "Local Storage",
+    // Web Technologies
+    "RESTful APIs", "JSON", "HTTP", "HTTPS", "Responsive Design",
+    // Development Tools
+    "Git", "GitHub", "VS Code", "npm", "Package Management", "Version Control",
     // Additional Skills
-    "Full-Stack Development", "Web3 Development", "Smart Contracts", "RESTful APIs",
-    "Authentication", "Database Design", "Docker", "Kubernetes", "Cloud Deployment"
+    "Frontend Development", "React Ecosystem", "UI/UX Design", "Performance Optimization", "Cross-browser Compatibility"
   ];
 
   const education = [
@@ -191,10 +74,10 @@ export default function Home() {
   
 
   const socialLinks = [
-    { name: "GitHub", url: "https://github.com/saurabhhh777", icon: FaGithub },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/saurabh-maurya-92b727245/", icon: FaLinkedin },
-    { name: "Twitter", url: "https://x.com/askbunnyyy", icon: FaTwitter },
-    { name: "Email", url: "mailto:saurabhhhere@gmail.com", icon: FaEnvelope },
+    { name: "GitHub", url: "https://github.com/ravigangwar8010", icon: FaGithub },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/ravi-gangwar-9ab012316?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", icon: FaLinkedin },
+    { name: "LeetCode", url: "https://leetcode.com/u/ravi_8010/", icon: FaCode },
+    { name: "Email", url: "mailto:ravigangwar8010@gmail.com", icon: FaEnvelope },
   ];
 
   const getCategoryColor = (category: string) => {
@@ -229,15 +112,15 @@ export default function Home() {
               <div className="animate-fade-in">
                 <p className="text-lg text-[#737373] dark:text-[#A3A3A3] mb-2">Hello ,</p>
                 <h1 className="text-6xl font-bold mb-4 animate-slide-up">
-                  I&apos;m Saurabh <span className="text-[#525252] dark:text-[#D4D4D4] animate-pulse">*</span>
+                  I&apos;m Ravi Gangwar <span className="text-[#525252] dark:text-[#D4D4D4] animate-pulse">*</span>
                 </h1>
               </div>
 
               {/* About Section */}
               <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
                 <p className="text-lg text-[#525252] dark:text-[#D4D4D4] leading-relaxed max-w-3xl">
-                  Hi! I&apos;m a Full-Stack Developer based in India. Everyday I learn, read and practice to create the best applications possible. 
-                  It&apos;s beautiful to have a passion and a work at the same time, don&apos;t you think?
+                  Hi! I&apos;m a Frontend Developer based in Bareilly, Uttar Pradesh. I specialize in React.js development and creating responsive, user-friendly interfaces. 
+                  I actively work on projects and continuously improve my skills in frontend technologies and web development.
                 </p>
               </div>
 
@@ -252,7 +135,7 @@ export default function Home() {
                   <span>If you want my resume <span className="text-[#262626] dark:text-[#F5F5F5]">**</span></span>
                 </a>
                 <a 
-                  href="mailto:saurabhhhere@gmail.com" 
+                  href="mailto:ravigangwar8010@gmail.com" 
                   onClick={() => track('contact_click', { method: 'email' })}
                   className="flex items-center gap-2 text-[#525252] dark:text-[#D4D4D4] hover:text-[#262626] dark:hover:text-[#F5F5F5] transition-all duration-300 hover:scale-105"
                 >
@@ -335,7 +218,7 @@ export default function Home() {
             <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
               <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Programming Languages</h3>
               <div className="flex flex-wrap justify-center gap-3">
-                {skills.slice(0, 4).map((skill, index) => (
+                {skills.slice(0, 3).map((skill, index) => (
                   <span
                     key={skill}
                     className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
@@ -347,11 +230,27 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Frameworks/Libraries */}
-            <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
-              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Frameworks & Libraries</h3>
+            {/* Frontend Frameworks */}
+            <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Frontend Frameworks</h3>
               <div className="flex flex-wrap justify-center gap-3">
-                {skills.slice(4, 12).map((skill, index) => (
+                {skills.slice(3, 8).map((skill, index) => (
+                  <span
+                    key={skill}
+                    className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
+                    style={{ animationDelay: `${0.3 + index * 0.05}s` }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* UI Libraries */}
+            <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">UI Libraries</h3>
+              <div className="flex flex-wrap justify-center gap-3">
+                {skills.slice(8, 12).map((skill, index) => (
                   <span
                     key={skill}
                     className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
@@ -363,15 +262,47 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Databases */}
-            <div className="animate-fade-in" style={{ animationDelay: '0.5s' }}>
-              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Databases</h3>
+            {/* State Management */}
+            <div className="animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">State Management</h3>
               <div className="flex flex-wrap justify-center gap-3">
-                {skills.slice(12, 15).map((skill, index) => (
+                {skills.slice(12, 16).map((skill, index) => (
                   <span
                     key={skill}
                     className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
-                    style={{ animationDelay: `${0.6 + index * 0.1}s` }}
+                    style={{ animationDelay: `${0.5 + index * 0.05}s` }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Web Technologies */}
+            <div className="animate-fade-in" style={{ animationDelay: '0.5s' }}>
+              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Web Technologies</h3>
+              <div className="flex flex-wrap justify-center gap-3">
+                {skills.slice(16, 21).map((skill, index) => (
+                  <span
+                    key={skill}
+                    className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
+                    style={{ animationDelay: `${0.6 + index * 0.05}s` }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Development Tools */}
+            <div className="animate-fade-in" style={{ animationDelay: '0.6s' }}>
+              <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Development Tools</h3>
+              <div className="flex flex-wrap justify-center gap-3">
+                {skills.slice(21, 27).map((skill, index) => (
+                  <span
+                    key={skill}
+                    className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
+                    style={{ animationDelay: `${0.7 + index * 0.05}s` }}
                   >
                     {skill}
                   </span>
@@ -383,7 +314,7 @@ export default function Home() {
             <div className="animate-fade-in" style={{ animationDelay: '0.7s' }}>
               <h3 className="text-xl font-semibold mb-4 text-center text-[#525252] dark:text-[#D4D4D4]">Additional Skills</h3>
               <div className="flex flex-wrap justify-center gap-3">
-                {skills.slice(15).map((skill, index) => (
+                {skills.slice(27).map((skill, index) => (
                   <span
                     key={skill}
                     className="px-4 py-2 bg-white dark:bg-[#1A1A1A] border border-[#E5E5E5] dark:border-[#404040] rounded-lg text-sm font-medium hover:shadow-md transition-all duration-300 hover:border-[#A3A3A3] dark:hover:border-[#8A8A8A] hover:scale-105 text-[#525252] dark:text-[#D4D4D4]"
@@ -393,23 +324,6 @@ export default function Home() {
                   </span>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* GitHub Activity Calendar */}
-        <section className="container-custom py-16">
-          <h2 className="text-3xl font-bold mb-12 text-center animate-fade-in">GitHub Activity</h2>
-          <div className="bg-white dark:bg-[#1A1A1A] rounded-xl p-8 shadow-sm border border-[#E5E5E5] dark:border-[#404040] animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            <div className="flex items-center justify-center mb-6">
-              <FaGithub className="w-6 h-6 text-[#525252] dark:text-[#D4D4D4] mr-3" />
-              <h3 className="text-xl font-semibold text-[#262626] dark:text-[#F5F5F5]">My Coding Journey</h3>
-            </div>
-            <div className="flex justify-center">
-              <GitHubCalendarWrapper />
-            </div>
-            <div className="text-center mt-6 text-sm text-[#737373] dark:text-[#A3A3A3]">
-              <p>Contributions in the last year • <a href="https://github.com/saurabhhh777" target="_blank" rel="noopener noreferrer" className="text-[#525252] dark:text-[#D4D4D4] hover:text-[#262626] dark:hover:text-[#F5F5F5] transition-colors">View Profile</a></p>
             </div>
           </div>
         </section>
@@ -582,8 +496,8 @@ export default function Home() {
         {/* Footer */}
         <footer className="container-custom py-8 border-t border-[#E5E5E5] dark:border-[#404040]">
           <div className="text-center text-[#737373] dark:text-[#A3A3A3]">
-            <p>© 2025 Saurabh Maurya. All rights reserved.</p>
-            <p className="text-sm mt-2">Open source under MIT License and available on <a href="https://github.com/saurabhhh777" className="text-[#525252] dark:text-[#D4D4D4] hover:text-[#262626] dark:hover:text-[#F5F5F5] transition-colors">GitHub</a></p>
+            <p>© 2025 Ravi Gangwar. All rights reserved.</p>
+            <p className="text-sm mt-2">Open source under MIT License and available on <a href="https://github.com" className="text-[#525252] dark:text-[#D4D4D4] hover:text-[#262626] dark:hover:text-[#F5F5F5] transition-colors">GitHub</a></p>
           </div>
         </footer>
       </div>

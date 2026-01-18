@@ -9,14 +9,14 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Saurabh Maurya - Portfolio",
-  description: "MERN Developer | Blockchain Enthusiast | DevOps Learner",
-  keywords: ["Saurabh Maurya", "MERN Stack", "Blockchain", "DevOps", "Full Stack Developer"],
-  authors: [{ name: "Saurabh Maurya" }],
-  creator: "Saurabh Maurya",
+  title: "Ravi Gangwar - Portfolio",
+  description: "Frontend Developer | React.js Specialist | UI/UX Designer",
+  keywords: ["Ravi Gangwar", "Frontend Developer", "React.js", "Next.js", "Web Development"],
+  authors: [{ name: "Ravi Gangwar" }],
+  creator: "Ravi Gangwar",
   openGraph: {
-    title: "Saurabh Maurya - Portfolio",
-    description: "MERN Developer | Blockchain Enthusiast | DevOps Learner",
+    title: "Ravi Gangwar - Portfolio",
+    description: "Frontend Developer | React.js Specialist | UI/UX Designer",
     type: "website",
   },
 };

@@ -1,9 +1,9 @@
-# 🚀 Saurabh Maurya - Portfolio
+# 🚀 Ravi Gangwar - Portfolio
 
-Welcome to my personal portfolio website! This showcases my projects, skills, and experiences as a Full-Stack Developer with expertise in MERN stack and Web3 development.
+Welcome to my personal portfolio website! This showcases my projects, skills, and experiences as a Frontend Developer with expertise in React.js and modern web development.
 
 ## 🌐 Live Demo
-🔗 [Visit My Portfolio](https://www.asksaurabh.xyz/)
+🔗 [Visit My Portfolio](#)
 
 ## 🛠 Tech Stack
 - **Frontend**: Next.js 15, React 19, TypeScript
@@ -68,10 +68,11 @@ BunnysPortfolio/
 The portfolio is deployed on Vercel and automatically updates on push to main branch.
 
 ## 📞 Contact Me
-- **LinkedIn**: [Saurabh Maurya](https://www.linkedin.com/in/saurabh-maurya-92b727245/)
-- **GitHub**: [@saurabhhh777](https://github.com/saurabhhh777)
-- **Twitter**: [@askbunnyyy](https://x.com/askbunnyyy)
-- **Email**: saurabhhhere@gmail.com
+- **LinkedIn**: [Ravi Gangwar](#)
+- **GitHub**: [Ravi Gangwar](#)
+- **LeetCode**: [Ravi Gangwar](#)
+- **Email**: ravigangwar8010@gmail.com
+- **Phone**: +918445340140
 
 ## 📄 License
 This project is open source and available under the MIT License.
